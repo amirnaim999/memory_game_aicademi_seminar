@@ -1,23 +1,10 @@
-# Sprint 01 — Task List
+# Sprint 01 — Task List (Index)
 
-> CTO creates tasks. DEV checks them off. QA verifies.
+> This sprint's tasks are split into separate files for each team:
 
-| # | Task | Owner | Status | Acceptance Criteria |
-|---|------|-------|--------|---------------------|
-| 1 | | DEV | [ ] | |
-| 2 | | DEV | [ ] | |
-| 3 | | DEV | [ ] | |
-| 4 | | QA | [ ] | |
+| Team | File | Tasks |
+|------|------|-------|
+| **DEV** | [`sprint_01_dev_todo.md`](sprint_01_dev_todo.md) | 26 implementation tasks (T001–T026) |
+| **QA** | [`sprint_01_qa_todo.md`](sprint_01_qa_todo.md) | 27 test scenarios (Q001–Q027) |
 
----
-
-## Status Key
-
-- `[ ]` — Not started
-- `[~]` — In progress
-- `[x]` — Done
-- `[!]` — Blocked
-
-## Notes
-
-_(Add notes, blockers, decisions here as you work)_
+See the sprint index at [`../sprint_01_index.md`](../sprint_01_index.md) for scope, risks, and exit criteria.

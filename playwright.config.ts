@@ -30,8 +30,8 @@ export default defineConfig({
 
   // Shared settings for all projects
   use: {
-    // Base URL for page.goto() — update to match your dev server
-    baseURL: "http://localhost:3000",
+    // Base URL for page.goto() — Vite dev server
+    baseURL: "http://localhost:5173",
 
     // Collect trace on first retry
     trace: "on-first-retry",
@@ -57,12 +57,11 @@ export default defineConfig({
     // },
   ],
 
-  // Auto-start dev server before tests
-  // Uncomment and update for your project:
-  // webServer: {
-  //   command: "npm run dev",
-  //   port: 3000,
-  //   reuseExistingServer: !process.env.CI,
-  //   timeout: 120_000,
-  // },
+  // Auto-start Vite dev server before tests
+  webServer: {
+    command: "npm run dev",
+    port: 5173,
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+  },
 });

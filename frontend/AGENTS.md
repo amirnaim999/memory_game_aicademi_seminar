@@ -1,4 +1,4 @@
-# Frontend — Domain Rules
+# Frontend — Domain Rules — MemoryGame
 
 > Tier-2 agent rules for the frontend domain.
 > These extend the root `AGENTS.md` with frontend-specific guidance.
@@ -7,7 +7,9 @@
 
 ## Scope
 
-Everything under `frontend/` — UI components, pages, styling, client-side logic.
+Everything under `src/` — React components, pages, layouts, hooks, stores, assets, i18n.
+
+**Does NOT include:** `src/engine/` — game engines are pure TS owned by `[DEV:engine]`.
 
 ## Owner Tag
 
@@ -15,33 +17,36 @@ Everything under `frontend/` — UI components, pages, styling, client-side logi
 
 ## Conventions
 
-1. **Module structure** — each feature lives in its own module under `frontend/modules/`
-2. **Components** — reusable UI elements live in the module's `src/components/`
-3. **Tests** — component and logic tests in `modules/<name>/tests/`
-4. **Styling** — follow the project's design system (see `docs/ui/UI_KIT.md`)
+1. **Atomic design** — atoms (Timer, TrayItem), molecules (AnswerGrid, DifficultySelector), organisms (TrayBoard), pages (TrayGamePage)
+2. **Components** — reusable UI in `src/components/`, page-specific in `src/pages/`
+3. **No game logic in components** — call engine functions from stores, components read store state
+4. **Styling** — Tailwind CSS utility classes. Custom tokens defined in `docs/ui/UI_KIT.md` and `tailwind.config.ts`
+5. **State** — Zustand stores in `src/stores/`. Components subscribe with hooks, never call `localStorage` directly
+6. **Animation** — Framer Motion for complex animations, CSS transitions for micro-interactions. Always respect `prefers-reduced-motion`
+7. **i18n** — All user-facing strings in `src/i18n/*.json`. Never hardcode display text in components.
+8. **Assets** — SVG items in `src/assets/items/`. Lazy-load per game mode.
 
-## Module Template
+## Component Rules
 
-Copy `modules/_example/` to start a new module:
+- Every component MUST have at least one test (React Testing Library)
+- No business logic in components — extract to hooks/stores/engines
+- No hardcoded strings — use i18n keys
+- Accessible by default — semantic HTML, ARIA labels, keyboard navigation
+- Responsive — test at 375px (mobile), 768px (tablet), 1280px (desktop)
+- Touch-friendly — minimum 44×44px tap targets on all interactive elements
+- No inline styles for anything reusable — use Tailwind classes
 
-```
-modules/my-feature/
-├── README.md              # What this module does, components it exports
-├── src/
-│   ├── components/        # React/Vue/Svelte components
-│   ├── hooks.*            # Custom hooks (if React)
-│   ├── utils.*            # Module-specific utilities
-│   └── index.*            # Public exports
-└── tests/
-    ├── unit/              # Component + logic tests
-    └── integration/       # Full-page / interaction tests
-```
+## File Naming
 
-## Rules
+- Components: PascalCase (`TrayBoard.tsx`, `GameModeCard.tsx`)
+- Hooks: camelCase with `use` prefix (`useTimer.ts`, `useGameFlow.ts`)
+- Stores: camelCase with `Store` suffix (`gameStore.ts`)
+- Pages: PascalCase with `Page` suffix (`HomePage.tsx`, `TrayGamePage.tsx`)
+- Tests: same name as source with `.test.ts(x)` suffix
 
-- Every component MUST have at least one test
-- No business logic in components — extract to hooks/utils
-- No hardcoded strings — use constants or i18n
-- Accessible by default — semantic HTML, ARIA labels, keyboard nav
-- Responsive — test at mobile, tablet, and desktop breakpoints
-- No inline styles for anything reusable — use the design system
+## Key Interfaces (from engine)
+
+Components should consume these types from `src/engine/types.ts`:
+- `GamePhase` — determines which UI to render
+- `ScoreResult` — data for results screen
+- `TrayItem` — item data for tray components

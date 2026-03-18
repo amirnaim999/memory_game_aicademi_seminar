@@ -1,60 +1,81 @@
-# Force Plan Mode
+# Force Plan Mode — MemoryGame
 
 **STOP. Do not write any code yet.**
 
-Before implementing anything, you must create a plan and get approval.
+Before implementing anything, you must create a plan and get FOUNDER approval.
+
+---
 
 ## Planning Steps
 
-1. **Understand the request**
-   - What is being asked?
-   - What are the acceptance criteria?
-   - What's unclear? (ask the user)
+### 1. Understand the Request
+- What is being asked?
+- Which game mode / component / engine is involved?
+- What are the acceptance criteria? (Check the sprint Dev TODO)
+- What's unclear? (Ask the FOUNDER)
 
-2. **Read the codebase**
-   - What exists already?
-   - What patterns are in use?
-   - What would be affected by this change?
+### 2. Read the Codebase
+Check what exists before writing anything new:
+- `src/engine/types.ts` — does the engine interface already define this?
+- `src/engine/` — is there an existing engine that handles similar logic?
+- `src/stores/` — does a store already manage this state?
+- `src/components/` — is there a component that can be extended?
+- `docs/ARCHITECTURE.md` — does the architecture account for this?
 
-3. **Design the approach**
-   - What files need to change?
-   - What new files are needed?
-   - What's the simplest approach that works?
+### 3. Classify the Change
 
-4. **Identify risks**
-   - What could go wrong?
-   - What are the dependencies?
-   - Any irreversible changes?
+| Type | Engine logic? | UI change? | Both? |
+|------|:---:|:---:|:---:|
+| Owner | `[DEV:engine]` | `[DEV:frontend]` | Both + `[CTO]` review |
+| Location | `src/engine/` | `src/components/`, `src/pages/` | Multiple |
+| Tests | Vitest unit | RTL + Playwright | All three |
 
-5. **Present the plan**
-   Format:
-   ```
-   ## Plan: [Feature Name]
+### 4. Design the Approach
 
-   **Goal:** [What we're building]
+```
+## Plan: [Feature / Task Name]
 
-   **Approach:**
-   1. [Step 1]
-   2. [Step 2]
-   3. [Step 3]
+**Sprint Task ID:** T0XX
+**Goal:** [What we're building]
+**Owner:** [DEV:engine / DEV:frontend / both]
 
-   **Files to change:**
-   - `path/to/file` — [what changes]
+**Approach:**
+1. [Step 1 — what to build first]
+2. [Step 2 — what depends on step 1]
+3. [Step 3 — integration / wiring]
 
-   **New files:**
-   - `path/to/new/file` — [purpose]
+**Engine changes (if any):**
+- `src/engine/[file]` — [what changes to the interface/logic]
 
-   **Risks:**
-   - [Risk 1]
-   - [Risk 2]
+**Store changes (if any):**
+- `src/stores/[file]` — [new actions, state shape changes]
 
-   **Tests needed:**
-   - [Test 1]
-   - [Test 2]
-   ```
+**Component changes:**
+- `src/components/[file]` — [new component or modification]
+- `src/pages/[file]` — [page-level integration]
 
-6. **Wait for approval**
-   - Do NOT proceed until the user says "go" or "approved"
-   - If they have feedback, update the plan first
+**Files to create:**
+- `path/to/new/file` — [purpose]
 
-**Remember:** Planning is not wasted time. A 10-minute plan saves hours of rework.
+**Risks:**
+- [Risk 1 — and how to mitigate]
+- [Risk 2]
+
+**Tests needed:**
+- Unit: [engine test scenarios]
+- Component: [RTL test scenarios]
+- E2E: [Playwright flow scenarios]
+- QA TODO IDs affected: Q00X, Q00Y
+
+**Accessibility impact:**
+- [Any ARIA / keyboard / screen reader changes needed]
+```
+
+### 5. Wait for Approval
+- Do NOT proceed until the FOUNDER says "go" or "approved"
+- If they have feedback, update the plan first
+- If the change is irreversible, FLAG it explicitly
+
+---
+
+**Remember:** A 10-minute plan saves hours of rework. Engine-first, then stores, then UI.
